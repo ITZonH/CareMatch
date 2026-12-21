@@ -2,7 +2,7 @@
 <?php
 // Name: Hamed Zon
 // Id: C00259228
-// Date: 04/11/2026
+// Date: 05/11/2026
 // Description: Handles job postings created by employers
 
 // starting the session
@@ -14,7 +14,7 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
-// checking if the logged-in user is an employer
+// checking if the loggedin user is an employer
 if (($_SESSION["role"] ?? "") !== "employer") {
     http_response_code(403);
     exit("Access denied.");
@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-// getting the logged-in employer's user ID
+// getting the logged in employer's user ID
 $employerUserId = (int) $_SESSION["user_id"];
 
 // checking the CSRF token
@@ -83,7 +83,16 @@ $allowedCategories = [
     "Nursing",
     "Healthcare Assistant",
     "Home Care",
+    "Social Care",
     "Allied Health",
+    "Medical and Clinical",
+    "Mental Health",
+    "Disability Support",
+    "Elderly Care",
+    "Childcare",
+    "Healthcare Administration",
+    "Healthcare Management",
+    "Pharmacy",
     "Other"
 ];
 
@@ -91,12 +100,50 @@ if (!in_array($category, $allowedCategories, true)) {
     exit("Invalid healthcare category.");
 }
 
+// listing the counties in Ireland
+$allowedLocations = [
+    "Carlow",
+    "Cavan",
+    "Clare",
+    "Cork",
+    "Donegal",
+    "Dublin",
+    "Galway",
+    "Kerry",
+    "Kildare",
+    "Kilkenny",
+    "Laois",
+    "Leitrim",
+    "Limerick",
+    "Longford",
+    "Louth",
+    "Mayo",
+    "Meath",
+    "Monaghan",
+    "Offaly",
+    "Roscommon",
+    "Sligo",
+    "Tipperary",
+    "Waterford",
+    "Westmeath",
+    "Wexford",
+    "Wicklow"
+];
+
+// checking that the selected county is valid
+if (!in_array($location, $allowedLocations, true)) {
+    exit("Invalid county selected.");
+}
 // checking the employment type
 $allowedTypes = [
     "Full-time",
     "Part-time",
     "Contract",
-    "Temporary"
+    "Temporary",
+    "Permanent",
+    "Agency",
+    "Casual",
+    "Internship"
 ];
 
 if (!in_array($employmentType, $allowedTypes, true)) {
@@ -132,27 +179,29 @@ $applicationDeadline = $applicationDeadline !== ""
 
 try {
 
-    // checking that the employer account is approved
+    // checking that the employer account is active
     $stmt = $pdo->prepare(
         "SELECT account_status
          FROM users
          WHERE user_id = :user_id
-         AND role = 'employer'"
+         AND role = :role"
     );
 
     $stmt->execute([
-        ":user_id" => $employerUserId
+        ":user_id" => $employerUserId,
+        ":role" => "employer"
     ]);
 
     $accountStatus = $stmt->fetchColumn();
 
-    // preventing pending or unapproved employers from posting
+    // preventing inactive employers from posting jobs
     if ($accountStatus !== "active") {
         http_response_code(403);
-        exit("Your employer account must be approved before posting jobs.");
+        exit("Your employer account must be active before posting jobs.");
     }
 
     // preparing the SQL query
+    // new jobs must be approved by an admin
     $sql = "INSERT INTO jobs (
                 employer_user_id,
                 job_title,
@@ -163,7 +212,8 @@ try {
                 job_description,
                 requirements,
                 application_deadline,
-                status
+                status,
+                approval_status
             ) VALUES (
                 :employer_user_id,
                 :job_title,
@@ -174,9 +224,11 @@ try {
                 :job_description,
                 :requirements,
                 :application_deadline,
-                'open'
+                :status,
+                :approval_status
             )";
 
+    // preparing the SQL statement
     $stmt = $pdo->prepare($sql);
 
     // inserting the job details
@@ -189,10 +241,12 @@ try {
         ":salary" => $salary,
         ":job_description" => $jobDescription,
         ":requirements" => $requirements,
-        ":application_deadline" => $applicationDeadline
+        ":application_deadline" => $applicationDeadline,
+        ":status" => "open",
+        ":approval_status" => "pending"
     ]);
 
-    // redirecting after successful job posting
+    // redirecting after successful job submission
     header("Location: post_job.php?success=1");
     exit;
 
@@ -202,5 +256,5 @@ try {
     error_log("Employer job posting error: " . $e->getMessage());
 
     http_response_code(500);
-    exit("Unable to publish the job. Please try again.");
+    exit("Unable to submit the job. Please try again.");
 }
