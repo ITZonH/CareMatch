@@ -1,0 +1,51 @@
+
+/* =========================================================
+    Name: Hamed Zon
+    ID: c00259228
+    Date: 21/11/2026
+    Description: CareMatch AI  Shared Footer
+   This CSS is used for admin, employer and worker footers
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   Main Footer
+   --------------------------------------------------------- */
+
+/* setting the main footer layout */
+.cm-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 18px 28px;
+    border-top: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* ---------------------------------------------------------
+   Footer Text
+   --------------------------------------------------------- */
+
+/* removing the default spacing from footer paragraphs */
+.cm-footer p {
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Tablet and Mobile Screens
+   --------------------------------------------------------- */
+
+@media (max-width: 800px) {
+
+    /* reducing the footer spacing on smaller screens */
+    .cm-footer {
+        padding: 18px;
+    }
+
+}

@@ -1,0 +1,206 @@
+
+/* =========================================================
+    Name: Hamed Zon
+    ID: c00259228
+    Date: 21/11/2026
+    Description: CareMatch AI Shared Sidebar
+    This CSS is used for admin, employer and worker sidebars
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   Main Sidebar
+   --------------------------------------------------------- */
+
+/* setting the main sidebar layout and default colours */
+.cm-sidebar {
+    --cm-sidebar-background: #1e293b;
+    --cm-sidebar-accent: #93c5fd;
+
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 28px;
+    width: 255px;
+    padding: 28px 18px;
+    background-color: var(--cm-sidebar-background);
+    color: #ffffff;
+}
+
+
+/* ---------------------------------------------------------
+   Sidebar Role Colours
+   --------------------------------------------------------- */
+
+/* setting the admin sidebar colours */
+.cm-sidebar--admin {
+    --cm-sidebar-background: #263246;
+    --cm-sidebar-accent: #fbbf24;
+}
+
+/* setting the employer sidebar colours */
+.cm-sidebar--employer {
+    --cm-sidebar-background: #203d63;
+    --cm-sidebar-accent: #93c5fd;
+}
+
+/* setting the worker sidebar colours */
+.cm-sidebar--worker {
+    --cm-sidebar-background: #155e63;
+    --cm-sidebar-accent: #99f6e4;
+}
+
+
+/* ---------------------------------------------------------
+   Sidebar Branding
+   --------------------------------------------------------- */
+
+/* aligning the CareMatch AI logo and name */
+.cm-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* styling the logo icon */
+.cm-sidebar__brand-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--cm-sidebar-accent);
+    border-radius: 12px;
+    color: var(--cm-sidebar-accent);
+    font-size: 28px;
+}
+
+/* styling the CareMatch AI name */
+.cm-sidebar__brand-name {
+    display: block;
+    font-size: 19px;
+}
+
+/* changing the AI text to the role accent colour */
+.cm-sidebar__brand-name span {
+    color: var(--cm-sidebar-accent);
+}
+
+/* styling the role name below the branding */
+.cm-sidebar__role {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+
+/* ---------------------------------------------------------
+   Sidebar Navigation
+   --------------------------------------------------------- */
+
+/* arranging the navigation buttons vertically */
+.cm-sidebar__navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+/* styling the navigation buttons */
+.cm-sidebar__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* changing the button background when hovered */
+.cm-sidebar__link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* showing an outline when navigating with the keyboard */
+.cm-sidebar__link:focus-visible {
+    outline: 2px solid var(--cm-sidebar-accent);
+    outline-offset: 2px;
+}
+
+/* highlighting the currently selected navigation button */
+.cm-sidebar__link--active {
+    padding-left: 11px;
+    border-left: 3px solid var(--cm-sidebar-accent);
+    background-color: rgba(255, 255, 255, 0.17);
+    font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   Disabled Navigation Buttons
+   --------------------------------------------------------- */
+
+/* styling navigation buttons for unfinished pages */
+.cm-sidebar__link--disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* styling the coming soon text */
+.cm-sidebar__link--disabled small {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Sidebar Logout
+   --------------------------------------------------------- */
+
+/* positioning the logout section at the bottom */
+.cm-sidebar__bottom {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* styling the logout button */
+.cm-sidebar__logout {
+    color: #ffffff;
+}
+
+
+/* ---------------------------------------------------------
+   Tablet and Mobile Screens
+   --------------------------------------------------------- */
+
+@media (max-width: 800px) {
+
+    /* making the sidebar use the full screen width */
+    .cm-sidebar {
+        width: 100%;
+        padding: 18px;
+        gap: 16px;
+    }
+
+    /* arranging navigation buttons into rows */
+    .cm-sidebar__navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    /* allowing navigation buttons to fit their content */
+    .cm-sidebar__link {
+        width: auto;
+    }
+
+    /* removing the automatic logout spacing */
+    .cm-sidebar__bottom {
+        margin-top: 0;
+    }
+
+}

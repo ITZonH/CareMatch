@@ -1,0 +1,67 @@
+
+/* =========================================================
+    Name: Hamed Zon
+    ID: c00259228
+    Date: 20/11/2026
+    Description: CareMatch AI  Shared Page Layout
+    This CSS is used for admin, employer and worker pages
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+    General Page Settings
+   --------------------------------------------------------- */
+
+/* making sure padding and borders are included in element sizes */
+* {
+    box-sizing: border-box;
+}
+
+/* removing the default margin from the page */
+body {
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+    Main Page Layout
+   --------------------------------------------------------- */
+
+/* arranging the sidebar and main page next to each other */
+.cm-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* holding the header, page content and footer */
+.cm-layout__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* setting the spacing around the main page content */
+.cm-layout__content {
+    flex: 1;
+    padding: 28px;
+}
+
+
+/* -------------------------------------------------
+   Tablet and Mobile Screens
+   --------------------------------------------------------- */
+
+@media (max-width: 800px) {
+
+    /* placing the sidebar above the main content on smaller screens */
+    .cm-layout {
+        flex-direction: column;
+    }
+
+    /* reducing the content spacing on smaller screens */
+    .cm-layout__content {
+        padding: 18px;
+    }
+
+}

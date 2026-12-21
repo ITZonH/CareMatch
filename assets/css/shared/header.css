@@ -1,0 +1,145 @@
+
+/* ======================================================
+
+    Name: Hamed Zon
+    ID: c00259228
+    Date: 21/11/2026
+    Description: CareMatch AI - Shared Header this CSS is used for admin, employer and worker headers
+   ========================================================= */
+
+
+/* ------------------------------------------------------
+   Main Header
+   --------------------------------------------------------- */
+
+/* setting the main header layout */
+.cm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+/* ---------------------------------------------------------
+   header page heading
+   --------------------------------------------------------- */
+
+/* holding the page title and welcome message */
+.cm-header__heading {
+    min-width: 0;
+}
+
+/* styling the page title */
+.cm-header__title {
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+/* styling the welcome message */
+.cm-header__welcome {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------------------------------------------------------
+   Header Account Section
+   --------------------------------------------------------- */
+
+/* aligning the user role and profile picture */
+.cm-header__account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* styling the user role label */
+.cm-header__role {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background-color: #e2e8f0;
+    color: #334155;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   Role Colours
+   --------------------------------------------------------- */
+
+/* setting the admin role colours */
+.cm-header--admin .cm-header__role {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* setting the employer role colours */
+.cm-header--employer .cm-header__role {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+/* setting the worker role colours */
+.cm-header--worker .cm-header__role {
+    background-color: #ccfbf1;
+    color: #115e59;
+}
+
+
+/* ---------------------------------------------------------
+   Profile Picture
+   --------------------------------------------------------- */
+
+/* styling the profile picture placeholder */
+.cm-header__avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #f1f5f9;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Tablet Screen
+   --------------------------------------------------------- */
+
+@media (max-width: 800px) {
+
+    /* reducing the header spacing on tablets */
+    .cm-header {
+        padding: 18px;
+    }
+
+    /* adjusting the page title on tablets */
+    .cm-header__title {
+        font-size: 21px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   Mobile Screen
+   --------------------------------------------------------- */
+
+@media (max-width: 480px) {
+
+    /* hiding the role label on small screens */
+    .cm-header__role {
+        display: none;
+    }
+
+}
