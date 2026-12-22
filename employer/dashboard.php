@@ -24,8 +24,8 @@ if (($_SESSION["role"] ?? "") !== "employer") {
     exit("Access denied.");
 }
 
-// getting the employer email from the session
-$email = $_SESSION["email"] ?? "";
+// setting the title for the shared header
+$pageTitle = "Employer Dashboard";
 ?>
 
 
@@ -40,64 +40,30 @@ $email = $_SESSION["email"] ?? "";
 
     <!-- connecting the employer dashboard CSS file -->
     <link rel="stylesheet" href="../assets/css/employer_dashboard.css">
+
+    <!-- connecting the shared CSS files -->
+    <link rel="stylesheet" href="../assets/css/shared/layout.css">
+    <link rel="stylesheet" href="../assets/css/shared/header.css">
+    <link rel="stylesheet" href="../assets/css/shared/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/shared/footer.css">
 </head>
 
 <body>
 
-    <!-- this is the main dashboard layout -->
-    <div class="dashboard-layout">
+<!-- displaying the shared employer layout -->
+<div class="cm-layout cm-layout--employer">
 
-        <!-- this section holds the sidebar navigation -->
-        <aside class="sidebar">
+    <!-- displaying the shared sidebar -->
+    <?php require __DIR__ . "/../includes/sidebar.php"; ?>
 
-            <!-- displaying the CareMatch AI name -->
-            <h2>CareMatch <span>AI</span></h2>
+    <!-- holding the main employer content -->
+    <div class="cm-layout__main">
 
-            <!-- navigation links for the employer -->
-            <nav aria-label="Employer navigation">
+        <!-- displaying the shared header -->
+        <?php require __DIR__ . "/../includes/header.php"; ?>
 
-                <!-- link to the current dashboard page -->
-                <a href="dashboard.php" class="active" aria-current="page">
-                    Dashboard
-                </a>
-
-                
-                <!-- link to the employer job postings section -->
-                <a href="#job-postings">Job Postings</a>
-
-                <!-- link for employers to create a new job -->
-                <a href="post_job.php">Post New Job</a>
-
-                <!-- applications page will be added later -->
-                <a href="#applications">Applications</a>
-
-                <!-- organisation profile will be added later -->
-                <a href="#organisation">Organisation Profile</a>
-
-                <!-- link for logging out -->
-                <a href="../auth/logout.php">Log Out</a>
-
-            </nav>
-
-        </aside>
-
-        <!-- this section holds the main dashboard content -->
-        <main class="dashboard-main">
-
-            <!-- welcoming the logged-in employer -->
-            <h1>Employer Dashboard</h1>
-
-            <p class="dashboard-description">
-                Welcome to CareMatch AI,
-                <?php
-                    // displaying the employer email safely
-                    echo htmlspecialchars(
-                        $email,
-                        ENT_QUOTES,
-                        "UTF-8"
-                    );
-                ?>
-            </p>
+        <!-- displaying the main dashboard content -->
+        <main class="cm-layout__content">
 
             <!-- displaying the employer dashboard cards -->
             <div class="dashboard-cards">
@@ -118,18 +84,28 @@ $email = $_SESSION["email"] ?? "";
                     Post New Job
                 </a>
 
+                <!-- link to manage existing job postings -->
+                <a href="manage_jobs.php" class="post-job-btn">
+                    Manage Jobs
+                </a>
+
             </section>
 
 
-                <!-- card for viewing job applications -->
+               <!-- card for viewing job applications -->
                 <section class="dashboard-card" id="applications">
 
                     <h3>Applications</h3>
 
                     <p>
-                        View applications from healthcare
+                        View and manage applications from healthcare
                         professionals interested in your jobs.
                     </p>
+
+                    <!-- button for viewing received applications -->
+                    <a href="manage_applications.php" class="post-job-btn">
+                        View Applications
+                    </a>
 
                 </section>
 
@@ -148,8 +124,13 @@ $email = $_SESSION["email"] ?? "";
             </div>
 
         </main>
+        <!-- displaying the shared footer -->
+        <?php require __DIR__ . "/../includes/footer.php"; ?>
 
     </div>
+
+</div>
+    
 
 </body>
 </html>
