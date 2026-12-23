@@ -29,6 +29,12 @@ if (empty($_SESSION["csrf_token"])) {
 
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
+
+// getting the employer email from the session
+$email = $_SESSION["email"] ?? "";
+
+// setting the title for the shared header
+$pageTitle = "Post New Job";
 ?>
 
 <!DOCTYPE html>
@@ -42,78 +48,35 @@ if (empty($_SESSION["csrf_token"])) {
 
     <!-- connecting the employer dashboard CSS -->
     <link rel="stylesheet" href="../assets/css/employer_dashboard.css">
+    <!-- connecting the shared CSS files -->
+    <link rel="stylesheet" href="../assets/css/shared/layout.css">
+    <link rel="stylesheet" href="../assets/css/shared/header.css">
+    <link rel="stylesheet" href="../assets/css/shared/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/shared/footer.css">
 
 </head>
 
 <body>
 
-    <!-- this is the main employer layout -->
-    <main class="employer-layout">
+   <!-- displaying the shared employer layout -->
+<div class="cm-layout cm-layout--employer">
 
-        <!-- displaying the employer sidebar -->
-        <aside class="employer-sidebar">
+    <!-- displaying the shared sidebar -->
+    <?php require __DIR__ . "/../includes/sidebar.php"; ?>
 
-            <!-- displaying the CareMatch AI branding -->
-            <div class="sidebar-brand">
+    <!-- holding the main employer content -->
+    <div class="cm-layout__main">
 
-                <div class="brand-icon">+</div>
-
-                <div>
-                    <div class="brand-name">
-                        CareMatch <span>AI</span>
-                    </div>
-
-                    <div class="brand-subtitle">
-                        Employer Panel
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- displaying the employer navigation -->
-            <nav class="employer-navigation" aria-label="Employer navigation">
-
-                <!-- link to the employer dashboard -->
-                <a href="dashboard.php">
-                    Dashboard
-                </a>
-
-                <!-- link to the current job posting page -->
-                <a href="post_job.php" class="active" aria-current="page">
-                    Post New Job
-                </a>
-
-            </nav>
-
-            <!-- link for logging out -->
-            <a href="../auth/logout.php" class="logout-link">
-                Log Out
-            </a>
-
-        </aside>
+        <!-- displaying the shared header -->
+        <?php require __DIR__ . "/../includes/header.php"; ?>
 
         <!-- displaying the main job posting content -->
-        <section class="employer-content">
+        <main class="cm-layout__content">
 
-            <!-- displaying the page heading -->
-            <header class="dashboard-header">
-
-                <div>
-
-                    <h1>Post New Job</h1>
-
-                    <p>
-                        Create a new healthcare job vacancy.
-                    </p>
-
-                </div>
-
-                <span class="employer-badge">
-                    Employer
-                </span>
-
-            </header>
-
+            <!-- describing the job posting page -->
+            <p class="dashboard-description">
+                Create a new healthcare job vacancy.
+            </p>
             <!-- displaying the job posting form -->
             <section class="job-form-section">
 
@@ -123,7 +86,7 @@ if (empty($_SESSION["csrf_token"])) {
                 <?php if (isset($_GET["success"]) && $_GET["success"] === "1"): ?>
 
                     <p class="success-message" role="status">
-                        Job published successfully!
+                        Job submitted successfully and awaiting admin approval.
                     </p>
 
                 <?php endif; ?>
@@ -144,75 +107,93 @@ if (empty($_SESSION["csrf_token"])) {
 
                     <input type="text" id="job_title"   name="job_title"   maxlength="150"  required  >
 
+                    
                     <!-- selecting the healthcare category -->
                     <label for="category">
                         Healthcare Category
                     </label>
 
-                    <select
-                        id="category" name="category" required >
+                    <select id="category" name="category" required>
 
-                        <option value="">
-                            Select category
-                        </option>
+                        <option value="">Select category</option>
 
-                        <option value="Nursing">
-                            Nursing
-                        </option>
-
-                        <option value="Healthcare Assistant">
-                            Healthcare Assistant
-                        </option>
-
-                        <option value="Home Care">
-                            Home Care
-                        </option>
-
-                        <option value="Allied Health">
-                            Allied Health
-                        </option>
-
-                        <option value="Other">
-                            Other
-                        </option>
+                        <option value="Nursing">Nursing</option>
+                        <option value="Healthcare Assistant">Healthcare Assistant</option>
+                        <option value="Home Care">Home Care</option>
+                        <option value="Social Care">Social Care</option>
+                        <option value="Allied Health">Allied Health</option>
+                        <option value="Medical and Clinical">Medical and Clinical</option>
+                        <option value="Mental Health">Mental Health</option>
+                        <option value="Disability Support">Disability Support</option>
+                        <option value="Elderly Care">Elderly Care</option>
+                        <option value="Childcare">Childcare</option>
+                        <option value="Healthcare Administration">Healthcare Administration</option>
+                        <option value="Healthcare Management">Healthcare Management</option>
+                        <option value="Pharmacy">Pharmacy</option>
+                        <option value="Other">Other</option>
 
                     </select>
 
-                    <!-- entering the job location -->
+
+                    <!-- selecting the county where the job is located -->
                     <label for="location">
-                        Location
+                        County
                     </label>
 
-                    <input  type="text"  id="location"  name="location"  maxlength="150"   required  >
+                    <select id="location" name="location" required>
 
+                        <option value="">Select county</option>
+
+                        <option value="Carlow">Carlow</option>
+                        <option value="Cavan">Cavan</option>
+                        <option value="Clare">Clare</option>
+                        <option value="Cork">Cork</option>
+                        <option value="Donegal">Donegal</option>
+                        <option value="Dublin">Dublin</option>
+                        <option value="Galway">Galway</option>
+                        <option value="Kerry">Kerry</option>
+                        <option value="Kildare">Kildare</option>
+                        <option value="Kilkenny">Kilkenny</option>
+                        <option value="Laois">Laois</option>
+                        <option value="Leitrim">Leitrim</option>
+                        <option value="Limerick">Limerick</option>
+                        <option value="Longford">Longford</option>
+                        <option value="Louth">Louth</option>
+                        <option value="Mayo">Mayo</option>
+                        <option value="Meath">Meath</option>
+                        <option value="Monaghan">Monaghan</option>
+                        <option value="Offaly">Offaly</option>
+                        <option value="Roscommon">Roscommon</option>
+                        <option value="Sligo">Sligo</option>
+                        <option value="Tipperary">Tipperary</option>
+                        <option value="Waterford">Waterford</option>
+                        <option value="Westmeath">Westmeath</option>
+                        <option value="Wexford">Wexford</option>
+                        <option value="Wicklow">Wicklow</option>
+
+                    </select>
+
+                   
                     <!-- selecting the employment type -->
                     <label for="employment_type">
                         Employment Type
                     </label>
 
-                    <select id="employment_type" name="employment_type" required >
+                    <select id="employment_type" name="employment_type" required>
 
-                        <option value="">
-                            Select employment type
-                        </option>
+                        <option value="">Select employment type</option>
 
-                        <option value="Full-time">
-                            Full-time
-                        </option>
-
-                        <option value="Part-time">
-                            Part-time
-                        </option>
-
-                        <option value="Contract">
-                            Contract
-                        </option>
-
-                        <option value="Temporary">
-                            Temporary
-                        </option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Temporary">Temporary</option>
+                        <option value="Permanent">Permanent</option>
+                        <option value="Agency">Agency</option>
+                        <option value="Casual">Casual</option>
+                        <option value="Internship">Internship</option>
 
                     </select>
+
 
                     <!-- entering the salary -->
                     <label for="salary">
@@ -252,18 +233,21 @@ if (empty($_SESSION["csrf_token"])) {
                     <!-- button for publishing the job -->
                     <button
                         type="submit"
-                        class="post-job-btn"
-                    >
-                        Publish Job
+                        class="post-job-btn">
+                        Submit Job for Approval
                     </button>
 
                 </form>
 
             </section>
 
-        </section>
+        </main>
 
-    </main>
+            <!-- displaying the shared footer -->
+            <?php require __DIR__ . "/../includes/footer.php"; ?>
 
+        </div>
+
+    </div>
 </body>
 </html>
